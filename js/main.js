@@ -1,0 +1,29 @@
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const tabs = document.querySelectorAll('.bundle-tab');
+const panels = document.querySelectorAll('.bundle-panel');
+
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const targetId = tab.dataset.panel;
+    tabs.forEach((item) => {
+      const selected = item === tab;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-selected', String(selected));
+    });
+    panels.forEach((panel) => {
+      const selected = panel.id === targetId;
+      panel.classList.toggle('active', selected);
+      panel.hidden = !selected;
+      if (!selected) panel.querySelectorAll('video').forEach((video) => video.pause());
+    });
+  });
+});
+
+document.querySelectorAll('video').forEach((video) => {
+  video.addEventListener('play', () => {
+    document.querySelectorAll('video').forEach((other) => {
+      if (other !== video) other.pause();
+    });
+  });
+});

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#EAE5D9"/><path d="M0 400H800M0 100H800M150 0V500M650 0V500" stroke="#1A1A1A" stroke-opacity=".15"/>
+<text x="400" y="235" text-anchor="middle" fill="#D94E1F" font-family="Georgia,serif" font-size="54">PREVIEW</text>
+<text x="400" y="280" text-anchor="middle" fill="#5C5A55" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">ADD YOUR MP4</text></svg>
