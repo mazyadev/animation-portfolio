@@ -27,3 +27,15 @@ document.querySelectorAll('video').forEach((video) => {
     });
   });
 });
+
+document.querySelectorAll('[data-copy]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent = 'COPIED';
+    } catch {
+      button.textContent = 'COPY FAILED';
+    }
+    window.setTimeout(() => { button.textContent = 'COPY'; }, 1600);
+  });
+});
