@@ -1,5 +1,31 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const demoReelVideo = document.getElementById('demo-reel-video');
+const demoReelSource = demoReelVideo.querySelector('source');
+const demoReelClips = [
+  'assets/videos/idle.mp4',
+  'assets/videos/zombie_bundle/bite.mp4',
+  'assets/videos/r6_combat/m%20chain.mp4'
+];
+let demoReelClipIndex = 0;
+let demoReelIsAdvancing = false;
+
+const advanceDemoReel = () => {
+  if (demoReelIsAdvancing) return;
+  demoReelIsAdvancing = true;
+  demoReelClipIndex = (demoReelClipIndex + 1) % demoReelClips.length;
+  demoReelSource.src = demoReelClips[demoReelClipIndex];
+  demoReelVideo.load();
+  demoReelVideo.play().catch(() => {}).finally(() => {
+    demoReelIsAdvancing = false;
+  });
+};
+
+demoReelVideo.addEventListener('timeupdate', () => {
+  if (demoReelVideo.currentTime >= 5) advanceDemoReel();
+});
+demoReelVideo.addEventListener('ended', advanceDemoReel);
+
 const tabs = document.querySelectorAll('.bundle-tab');
 const panels = document.querySelectorAll('.bundle-panel');
 

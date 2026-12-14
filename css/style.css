@@ -82,4 +82,5 @@ footer{color:#a3aab6}footer .wordmark{color:#f4f5f7}
 @media(max-width:600px){.demo-reel{padding:18px 6vw 0}.demo-frame{border-radius:9px}.demo-placeholder small{font-size:9px}.demo-play{width:42px;height:42px;margin-bottom:9px}.pricing-list{padding:13px}.pricing-row,.pricing-row strong{font-size:10px}.work-proof{gap:8px 12px;margin:0 0 25px;padding:11px;font-size:9px}}
 
 .demo-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#11151b}
+.r15-description{margin-top:52px}
 
